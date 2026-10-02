@@ -24,6 +24,14 @@ function j
     just -g $argv
 end
 
+function get
+    nix shell nixpkgs#$argv
+end
+
+function run
+    nix shell nixpkgs#$argv --command $argv
+end
+
 function reload
     source ~/.config/fish/config.fish
 end
