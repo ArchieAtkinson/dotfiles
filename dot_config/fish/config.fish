@@ -28,5 +28,7 @@ function reload
     source ~/.config/fish/config.fish
 end
 
+alias cd="z"
+
 # Needs to be at the end
 zoxide init fish | source
