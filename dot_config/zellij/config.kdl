@@ -10,16 +10,6 @@ keybinds clear-defaults=true {
 
     shared {
         bind "Ctrl Space" { SwitchToMode "normal"; }
-
-        bind "Alt Space" { 
-            // Note: you must use the absolute path to the plugin file
-            LaunchOrFocusPlugin "file:.config/zellij/bin/zsm.wasm" {
-                floating true
-                move_to_focused_tab true
-                show_resurrectable_sessions true
-                base_dirs "/home/archie"
-            }
-        }
     }
     
     shared_except "locked" {
