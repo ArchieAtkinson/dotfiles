@@ -6,7 +6,7 @@
 
     "modules-left": ["cpu", "memory", "temperature"],
     "modules-center": ["clock"],
-    "modules-right": ["wireplumber", "battery", "backlight", "network", "bluetooth", "tray"],
+    "modules-right": ["wireplumber", "battery", "backlight", "network", "network#vpn", "bluetooth", "tray"],
 
     "clock": {
         "format": "{:%d.%m.%Y | %H:%M}"
@@ -15,7 +15,8 @@
     "wireplumber": {
         "format": "\udb81\udd7e  {volume}%",
         "max-volume": 200,
-        "scroll-step": 0.2
+        "scroll-step": 0.5,
+        "on-click": "/run/current-system/sw/bin/pavucontrol",
     },
 
     "battery": {
@@ -60,6 +61,17 @@
         "tooltip-format-wifi": "{essid} ({signalStrength}%)",
         "tooltip-format-ethernet": "{ifname}",
         "tooltip-format-disconnected": "Disconnected",
+    },
+
+    "network#vpn": {
+        "interface": "proton0",
+        "interval": 5,
+        "format": "\uf023  {bandwidthDownBits:>5}",
+        "format-ethernet": "\uf023  {bandwidthDownBits:>5}",
+        "format-linked": "",
+        "format-disconnected": "",
+        "tooltip-format": "ProtonVPN ({ifname})\n{ipaddr}",
+        "tooltip-format-disconnected": "",
     },
 
     "bluetooth": {

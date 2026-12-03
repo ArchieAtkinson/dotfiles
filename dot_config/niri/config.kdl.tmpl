@@ -24,11 +24,18 @@ input {
         }
     }
 
+{{- if eq .chezmoi.hostname "xps" }}
     touchpad {
         tap
         dwt
         natural-scroll
     }
+{{- else }}
+    touchpad {
+        tap
+        natural-scroll
+    }
+{{- end }}
 
     mouse {
         accel-speed 0
@@ -43,8 +50,17 @@ output "eDP-1" {
     mode "1920x1200@60.002"
     scale 1.125
     transform "normal"
-    position  x=-2160 y=0
 }
+
+output "sunshine" {
+    create-virtual
+    off
+    isolated
+    scale 1.0
+    mode "2560x1440@120.000"
+    position  x=-2560 y=0
+}
+
 {{- else }}
 output "eDP-1" {
     mode "3840x2400@59.994"
@@ -134,7 +150,7 @@ window-rule {
 
 // This targets the Bitwarden extension pop-up.
 window-rule {
-    match title=r#".*Bitwarden.*"#
+    match title="^Bitwarden$"
     open-floating true
     default-column-width { proportion 0.25; }
     default-window-height { proportion 0.25; }
@@ -147,6 +163,16 @@ window-rule {
     default-column-width { proportion 0.4; }
     default-window-height { proportion 0.4; }
     default-floating-position x=100 y=100 relative-to="top-right"
+}
+
+window-rule {
+    match title="Volume Control"
+    // match app-id="^pavucontrol$"
+
+    open-floating true
+    default-column-width { proportion 0.4; }
+    default-window-height { proportion 0.4; }
+    default-floating-position x=25 y=25 relative-to="top-right"
 }
 
 window-rule {
