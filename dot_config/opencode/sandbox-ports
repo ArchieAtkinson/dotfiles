@@ -1,0 +1,8 @@
+# Host-loopback TCP ports exposed inside the OpenCode sandbox at the same number.
+# One port per line (whitespace-separated entries also work); lines starting
+# with # are ignored. Entries that are non-numeric, out of range, or 3128 are
+# ignored with a warning. The file is read on the host before bwrap starts.
+# Empty (this default): no host ports are forwarded.
+# Example:
+# 1883
+# 8883

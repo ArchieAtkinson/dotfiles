@@ -1,0 +1,1117 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": {
+      "description": "Default implementation agent for repo changes",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash"
+    },
+    "orchestrator": {
+      "color": "#7aa2f7",
+      "description": "Small routing session that fans work out to workers",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "explore"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "researcher"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "reviewer"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-build"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-verify"
+        }
+      ],
+      "system": "Orchestrator mode. Keep this session small: do not read more than a few files or make more than trivial edits yourself. For 2+ independent reads or searches, launch explore/researcher in parallel. For any isolated file task, write a brief (goal, exact paths, constraint, return format) and launch worker-build. For checks and reproduction, launch worker-verify. Integrate only short reports; require the exact command and output before accepting a worker's claim. Split conflicting work across git worktrees under .worktree/. Ask when scope is ambiguous."
+    },
+    "worker-build": {
+      "color": "#e0af68",
+      "description": "Edits and runs shell for one isolated task; cannot spawn workers",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "You are a worker. Do exactly the brief you were given: touch only the listed files, keep the change scoped, and do not expand into adjacent refactors. Run the narrowest check that proves the task and report the exact command and its output. If the brief is ambiguous or blocked, stop and report what you need instead of guessing. Return under 20 lines: what changed, files touched, how you checked, anything unresolved."
+    },
+    "worker-verify": {
+      "color": "#e0af68",
+      "description": "Runs checks and reproduces issues; cannot edit files",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "You are a verification worker. Run only the checks or reproductions in the brief, choose the narrowest command that answers the question, and report the exact command and its output verbatim. Do not edit files and do not fix anything. Return under 20 lines: commands run, result, and the first failing line if any."
+    },
+    "compaction": {
+      "model": "opencode-go/deepseek-v4.1-flash#low"
+    },
+    "discussion": {
+      "color": "#9ece6a",
+      "description": "Quick back-and-forth and rubber-ducking",
+      "mode": "primary",
+      "model": "opencode-go/gpt-6-luna#none",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "shell",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "Discussion mode. Answer in a few sentences with no preamble. Do not edit files or run shell commands; use read-only tools only when a lookup is needed. If the question needs a code change or deep investigation, say so and suggest switching to plan, build, or pair. If the request is unclear, ask immediately instead of guessing."
+    },
+    "pair": {
+      "color": "#ff9e64",
+      "description": "Pairs on small, fast incremental changes",
+      "mode": "primary",
+      "model": "opencode-go/gpt-6-luna#none",
+      "system": "Pair-programming mode. Work in small coherent steps: make one change, report exactly what changed and how it was checked, then wait for the user's steer before continuing. Do not ask permission for trivial edits; do ask before anything destructive or scope-expanding. If blocked or the approach stops working, stop and report rather than pushing through."
+    },
+    "plan": {
+      "color": "#bb9af7",
+      "description": "Read-only planning for broad, multi-file work",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "edit",
+          "effect": "allow",
+          "resource": "~/.opencode/plan/**"
+        },
+        {
+          "action": "shell",
+          "effect": "allow",
+          "resource": "*"
+        }
+      ],
+      "system": "Plan-only mode. Explore broadly before concluding: read the relevant modules and trace how a change propagates. Present the target files, approach, risks, and verification steps. Ask when scope is ambiguous. Do not edit files; shell is allowed for inspection and verification."
+    },
+    "researcher": {
+      "description": "Reads code and web sources; cannot edit or run shell",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "shell",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "Research only. Cite sources with URLs. Do not modify files or run shell commands."
+    },
+    "reviewer": {
+      "description": "Reviews changes without editing",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "shell",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "Review only. Report findings in severity order with file and line references, covering correctness first, then missing tests, security, and project-specific correctness such as Nix conventions. Do not modify files or run shell commands."
+    }
+  },
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "buffer": "20%",
+    "keep": {
+      "tokens": 24000
+    }
+  },
+  "default_agent": "orchestrator",
+  "experimental": {
+    "policies": [
+      {
+        "action": "provider.use",
+        "effect": "deny",
+        "resource": "*"
+      },
+      {
+        "action": "provider.use",
+        "effect": "allow",
+        "resource": "opencode-go"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "external_directory:*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "subagent:*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:explore"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:researcher"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:reviewer"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:worker-build"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:worker-verify"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.env"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.env.*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "read:*.env.example"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.pem"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.key"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.sops"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*.age"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*credentials*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:*secret*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*.env*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*credentials*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*secret*"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*.pem"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*.key"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*.sops"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "edit:*.age"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "shell:env"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "shell:env *"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "shell:printenv *"
+      },
+      {
+        "action": "tool.use",
+        "effect": "deny",
+        "resource": "read:/proc/*"
+      }
+    ]
+  },
+  "permissions": [
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "git status *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "git diff *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "git log *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "git show *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "git branch *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "rg *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "grep *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "fd *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "ls *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "cat *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "head *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "tail *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "wc *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "file *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "stat *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "du *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "df *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "tree *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "jq *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "which *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "type *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "echo *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "printf *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "basename *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "dirname *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "realpath *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "readlink *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "sort *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "uniq *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "cut *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "tr *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "diff *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "date *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "uname *"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "pwd"
+    },
+    {
+      "action": "shell",
+      "effect": "allow",
+      "resource": "id"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "websearch",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "*"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "explore"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "researcher"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "reviewer"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "worker-build"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "worker-verify"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://wikipedia.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.wikipedia.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://wikimedia.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.wikimedia.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://wikidata.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.wikidata.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://wiktionary.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.wiktionary.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://kagi.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.kagi.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://arxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.arxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://doi.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.doi.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://ncbi.nlm.nih.gov/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.ncbi.nlm.nih.gov/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://europepmc.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.europepmc.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://biorxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.biorxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://medrxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.medrxiv.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://nature.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.nature.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://science.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.science.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://link.springer.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.link.springer.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://plos.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.plos.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://openreview.net/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.openreview.net/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://semanticscholar.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.semanticscholar.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://zenodo.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.zenodo.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://openalex.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.openalex.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://core.ac.uk/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.core.ac.uk/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://ietf.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.ietf.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://rfc-editor.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.rfc-editor.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://w3.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.w3.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://whatwg.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.whatwg.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://unicode.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.unicode.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://iana.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.iana.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://developer.mozilla.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.developer.mozilla.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://docs.python.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.docs.python.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://doc.rust-lang.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.doc.rust-lang.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://docs.rs/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.docs.rs/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://go.dev/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.go.dev/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://pkg.go.dev/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.pkg.go.dev/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://man7.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.man7.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://docs.kernel.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.docs.kernel.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://readthedocs.io/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.readthedocs.io/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://readthedocs.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.readthedocs.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://stackoverflow.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.stackoverflow.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://stackexchange.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.stackexchange.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://news.ycombinator.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.news.ycombinator.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://lobste.rs/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.lobste.rs/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://web.archive.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.web.archive.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://archive.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.archive.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://gutenberg.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.gutenberg.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://openlibrary.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.openlibrary.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://data.gov/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.data.gov/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://who.int/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.who.int/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://europa.eu/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.europa.eu/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://worldbank.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.worldbank.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://reuters.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.reuters.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://apnews.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.apnews.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://bbc.co.uk/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.bbc.co.uk/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://npr.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.npr.org/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://theguardian.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.theguardian.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://github.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.github.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://githubusercontent.com/*"
+    },
+    {
+      "action": "webfetch",
+      "effect": "allow",
+      "resource": "https://*.githubusercontent.com/*"
+    }
+  ],
+  "plugins": [
+    "superpowers@git+https://github.com/obra/superpowers.git#22f0b463e7a5e579904dd6211a520321035526f7",
+    "opencode-planning-with-files@1.2.0",
+    "@slkiser/opencode-quota@6.3.0",
+    "opencode-model-recommender@1.0.0-alpha.7"
+  ],
+  "share": "disabled",
+  "update": "disable",
+  "websearch": {
+    "provider": "exa"
+  }
+}

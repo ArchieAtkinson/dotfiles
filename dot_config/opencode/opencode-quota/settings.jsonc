@@ -1,0 +1,30 @@
+{
+  "version": 6,
+  "providers": {
+    "off": [
+      "anthropic",
+      "anthropic-api",
+      "openai",
+      "openrouter",
+      "copilot",
+      "cursor",
+      "commandcode",
+      "alibaba-coding-plan",
+      "alibaba-token-plan",
+      "google-gemini-cli",
+      "google-agy",
+      "zai",
+      "zhipu",
+      "minimax-coding-plan",
+      "minimax-china-coding-plan",
+      "kimi-code-plan-global",
+      "kimi-code-plan-cn",
+      "deepseek",
+      "xai",
+      "xiaomi",
+      "opencode",
+      "ollama-cloud",
+      "custom"
+    ]
+  }
+}
