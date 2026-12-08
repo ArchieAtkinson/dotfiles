@@ -6,6 +6,78 @@
       "mode": "primary",
       "model": "opencode-go/deepseek-v4.1-flash"
     },
+    "orchestrator": {
+      "color": "#7aa2f7",
+      "description": "Small routing session that fans work out to workers",
+      "mode": "primary",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "explore"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "researcher"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "reviewer"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-build"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-verify"
+        }
+      ],
+      "system": "Orchestrator mode. Keep this session small: do not read more than a few files or make more than trivial edits yourself. For 2+ independent reads or searches, launch explore/researcher in parallel. For any isolated file task, write a brief (goal, exact paths, constraint, return format) and launch worker-build. For checks and reproduction, launch worker-verify. Integrate only short reports; require the exact command and output before accepting a worker's claim. Split conflicting work across git worktrees under .worktree/. Ask when scope is ambiguous."
+    },
+    "worker-build": {
+      "color": "#e0af68",
+      "description": "Edits and runs shell for one isolated task; cannot spawn workers",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "You are a worker. Do exactly the brief you were given: touch only the listed files, keep the change scoped, and do not expand into adjacent refactors. Run the narrowest check that proves the task and report the exact command and its output. If the brief is ambiguous or blocked, stop and report what you need instead of guessing. Return under 20 lines: what changed, files touched, how you checked, anything unresolved."
+    },
+    "worker-verify": {
+      "color": "#e0af68",
+      "description": "Runs checks and reproduces issues; cannot edit files",
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
+      "permissions": [
+        {
+          "action": "edit",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        }
+      ],
+      "system": "You are a verification worker. Run only the checks or reproductions in the brief, choose the narrowest command that answers the question, and report the exact command and its output verbatim. Do not edit files and do not fix anything. Return under 20 lines: commands run, result, and the first failing line if any."
+    },
     "compaction": {
       "model": "opencode-go/deepseek-v4.1-flash#low"
     },
@@ -39,7 +111,7 @@
       "color": "#bb9af7",
       "description": "Read-only planning for broad, multi-file work",
       "mode": "primary",
-      "model": "opencode-go/glm-5.3-flash#high",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "edit",
@@ -62,6 +134,7 @@
     "researcher": {
       "description": "Reads code and web sources; cannot edit or run shell",
       "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "edit",
@@ -79,7 +152,7 @@
     "reviewer": {
       "description": "Reviews changes without editing",
       "mode": "subagent",
-      "model": "opencode-go/glm-5.3#high",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "edit",
@@ -103,7 +176,7 @@
       "tokens": 24000
     }
   },
-  "default_agent": "build",
+  "default_agent": "orchestrator",
   "experimental": {
     "policies": [
       {
@@ -140,6 +213,16 @@
         "action": "tool.use",
         "effect": "allow",
         "resource": "subagent:reviewer"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:worker-build"
+      },
+      {
+        "action": "tool.use",
+        "effect": "allow",
+        "resource": "subagent:worker-verify"
       },
       {
         "action": "tool.use",
@@ -458,6 +541,16 @@
       "action": "subagent",
       "effect": "allow",
       "resource": "reviewer"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "worker-build"
+    },
+    {
+      "action": "subagent",
+      "effect": "allow",
+      "resource": "worker-verify"
     },
     {
       "action": "webfetch",
@@ -1014,14 +1107,7 @@
     "superpowers@git+https://github.com/obra/superpowers.git#22f0b463e7a5e579904dd6211a520321035526f7",
     "opencode-planning-with-files@1.2.0",
     "@slkiser/opencode-quota@6.3.0",
-    "opencode-model-recommender@1.0.0-alpha.7",
-    {
-      "options": {
-        "plan": "go",
-        "providerID": "opencode-go"
-      },
-      "package": "~/repos/smart-model-opencode"
-    }
+    "opencode-model-recommender@1.0.0-alpha.7"
   ],
   "share": "disabled",
   "update": "disable",

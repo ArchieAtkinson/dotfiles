@@ -44,7 +44,9 @@ switch to a different problem, lower the bar, or present a guess as a fix.
 
 Match the mode to the task; the user can switch, so use the one whose job fits.
 
-- `build` — default; implement a clear task and check it.
+- `orchestrator` — default; keep the session small and fan work out to
+  workers.
+- `build` — implement a clear task directly and check it.
 - `plan` — broad, multi-file planning; no edits, but shell is allowed for
   inspection and verification.
 - `discussion` — quick back-and-forth; no edits, no shell.
@@ -119,9 +121,9 @@ Before writing code, config, or docs, look for something that already does it:
 
 ## Verification
 
-- Run the project's full check suite once at the end of a change set, not after
-  every small edit. Use whatever the repo defines: `just preflight`, `just ci`,
-  `nix flake check`, or the equivalent.
+- Let the orchestrator choose the narrowest verification that proves the
+  change. There is no mandatory check suite; pick the command that answers the
+  question and run it once at the end, not after every small edit.
 - Re-run a check only when a file it covers changed since the last run.
 - Report the command you ran and its result. Never claim a check you did not
   run, and separate failures you caused from failures that were already there.
@@ -136,15 +138,32 @@ Before writing code, config, or docs, look for something that already does it:
 
 ## Subagents
 
-Use child sessions for parallel or read-only work; they share this sandbox and
-cannot widen it.
+The default session is the `orchestrator`. Keep it small: it writes briefs,
+launches workers in the background, and integrates their short reports. Do not
+do bulk reading, searching, or isolated edits in the orchestrator itself.
 
+Delegate by default:
+- 2+ independent reads or searches → `explore` (repo) and `researcher` (web).
+- Any isolated file task → `worker-build` with a brief: goal, exact paths,
+  constraint, return format.
+- Any check, test, or reproduction → `worker-verify`.
+
+Available:
 - `explore` — fast codebase search; use it to map unfamiliar code.
 - `researcher` — reads code and web sources; cannot edit or run shell.
 - `reviewer` — reviews changes and reports findings; cannot edit or run shell.
+- `worker-build` — edits and runs shell for exactly one brief.
+- `worker-verify` — runs checks and reproduces issues; cannot edit.
 
-Give a subagent complete context and a precise prompt. Only these three are
-available, and subagents cannot launch further subagents.
+Rules:
+- Give a worker complete context and a precise prompt; it starts with a fresh
+  context and sees only what you send.
+- Workers cannot launch further subagents. Delegation is one level deep.
+- Require the exact command and output before accepting a worker's claim.
+- One worktree per worker under `.worktree/` for parallel edits; never let two
+  workers edit the same files in the same checkout.
+- Keep worker reports under ~20 lines; the orchestrator integrates, the worker
+  does not decide scope.
 
 ## Worktrees
 
