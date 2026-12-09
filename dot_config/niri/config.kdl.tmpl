@@ -60,35 +60,29 @@ output "sunshine" {
     mode "2560x1440@120.000"
     position  x=-2560 y=0
 }
+{{- end }}
 
-{{- else }}
+
+{{- if eq .chezmoi.hostname "xps" }}
 output "eDP-1" {
     mode "3840x2400@59.994"
     scale 2
     transform "normal"
-    position  x=-2160 y=0
 }
 {{- end }}
 
 // Projector
 output "PNP(XGM) XGIMI TV 0x00000001" {
-    mode "2288x1430@61.015"
-    scale 1.5
+    mode "3840x2160@30.000"
+    scale 2
     transform "normal"
+    position  x=0 y=-2160
 }
 
 // 4k Monitor
 output "LG Electronics LG ULTRAGEAR 0x001B9EF9" {
     mode "3840x2160@60.000"
     scale 1.75
-    transform "normal"
-    focus-at-startup
-}
-
-// Projector
-output "DP-1" {
-    mode "4096x2160@30.000"
-    scale 1.5
     transform "normal"
 }
 
@@ -97,7 +91,6 @@ output "DP-3" {
     mode "2560x1440@143.933"
     scale 1.1
     transform "normal"
-    focus-at-startup
 }
 
 layout {

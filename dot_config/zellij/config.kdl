@@ -275,7 +275,6 @@ plugins {
     welcome-screen location="zellij:session-manager" {
         welcome-screen true
     }
-    zj-quit location="file:~/.config/zellij/bin/zj-quit.wasm"
 }
 load_plugins {}
 
