@@ -36,6 +36,21 @@ function reload
     source ~/.config/fish/config.fish
 end
 
+# direnv hook (previously emitted by Home Manager: programs.direnv)
+if not functions -q __direnv_export_eval
+    direnv hook fish | source
+end
+
+# yazi `y` wrapper (previously emitted by Home Manager: programs.yazi)
+function y
+    set -l tmp (mktemp -t "yazi-cwd.XXXXX")
+    command yazi $argv --cwd-file="$tmp"
+    if read cwd < "$tmp"; and [ -n "$cwd" ]; and [ "$cwd" != "$PWD" ]
+        builtin cd -- "$cwd"
+    end
+    rm -f -- "$tmp"
+end
+
 alias cd="z"
 
 # Needs to be at the end
