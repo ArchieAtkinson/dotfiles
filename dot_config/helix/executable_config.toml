@@ -17,10 +17,6 @@ hidden = false
 [editor.inline-diagnostics]
 cursor-line = "hint"
 
-[keys.normal.space]
-"f" = "file_picker_in_current_directory"
-"F" = "file_picker"
-
 [keys.normal]
 "C-[" = "jump_backward"
 "C-]" = "jump_forward"
