@@ -24,6 +24,42 @@ function j
     just -g $argv
 end
 
+# Switch to a zellij session; with -c, create it first if it doesn't exist.
+function d --description 'Switch to a zellij session (-c creates it if missing)'
+    argparse -n d 'c/create' -- $argv; or return
+    set -l name $argv[1]
+    if test -z "$name"
+        command zellij list-sessions
+        return
+    end
+    set -l sessions (command zellij list-sessions -s -n 2>/dev/null)
+    set -l exists 0
+    contains -- $name $sessions; and set exists 1
+
+    if test $exists -eq 0
+        if not set -q _flag_c
+            echo "d: no session named '$name'" >&2
+            command zellij list-sessions >&2
+            return 1
+        end
+        if set -q ZELLIJ
+            command zellij attach --create-background $name options --default-layout default
+        else
+            command zellij attach --create $name
+            return
+        end
+    end
+
+    if set -q ZELLIJ
+        command zellij action switch-session $name
+    else
+        command zellij attach $name
+    end
+end
+
+complete -c d -f -a '(command zellij list-sessions -s -n 2>/dev/null)'
+complete -c d -s c -l create -d 'Create the session if it does not exist'
+
 function get
     nix shell nixpkgs#$argv
 end
