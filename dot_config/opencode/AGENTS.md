@@ -56,8 +56,7 @@ Match the mode to the task; the user can switch, so use the one whose job fits.
 ## Task playbooks
 
 Load the matching skill instead of improvising: `code-review`,
-`bug-investigation`, `nixos-change`, `embedded-debug`. The `/review`,
-`/investigate`, and `/nixos` commands wrap them.
+`bug-investigation`. The `/review` and `/investigate` commands wrap them.
 
 ## Boundaries
 
