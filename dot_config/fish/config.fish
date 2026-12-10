@@ -51,6 +51,41 @@ function y
     rm -f -- "$tmp"
 end
 
+function __short_dir_name
+    set -l dir (basename $PWD)
+    if test "$PWD" = "$HOME"
+        set dir "~"
+    end
+    echo $dir
+end
+
+# Zellij pane titles: show the folder, and the running command while busy.
+function fish_title
+    set -l dir (__short_dir_name)
+    if set -q argv[1]
+        echo "$argv[1]  $dir"
+    else
+        echo "$dir"
+    end
+end
+
+# Name the current Zellij tab after the working directory.
+# Remove this block to keep manual tab names.
+set -g __zellij_tab_name ""
+set -g __zellij_tab_pane ""
+function __zellij_rename_tab --on-event fish_prompt
+    if not set -q ZELLIJ
+        return
+    end
+    set -l name (__short_dir_name)
+    if test "$name" = "$__zellij_tab_name"; and test "$ZELLIJ_PANE_ID" = "$__zellij_tab_pane"
+        return
+    end
+    set -g __zellij_tab_name $name
+    set -g __zellij_tab_pane $ZELLIJ_PANE_ID
+    command zellij action rename-tab -- "$name" 2>/dev/null
+end
+
 alias cd="z"
 
 # Needs to be at the end
