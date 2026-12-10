@@ -1106,8 +1106,7 @@
   "plugins": [
     "superpowers@git+https://github.com/obra/superpowers.git#22f0b463e7a5e579904dd6211a520321035526f7",
     "opencode-planning-with-files@1.2.0",
-    "@slkiser/opencode-quota@6.3.0",
-    "opencode-model-recommender@1.0.0-alpha.7"
+    "@slkiser/opencode-quota@6.3.0"
   ],
   "share": "disabled",
   "update": "disable",
