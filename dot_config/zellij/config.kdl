@@ -33,3 +33,29 @@ terminal {
 }
 
 keybinds preset="unlock-first-custom"
+
+plugins {
+    zjstatus location="https://github.com/dj95/zjstatus/releases/download/v0.25.0/zjstatus.wasm"
+
+    zjhints location="https://github.com/myah-mitchell/zjhints/releases/download/v0.5.2/zjhints.wasm" {
+        max_length 0
+        auto_width true
+        reserve_columns 14
+        overflow_str "…"
+        pipe_name "zjhints"
+        hide_in_base_mode true
+        discover_hints false
+
+        color_bg    "#363a4f"
+        color_black "#181926"
+        color_blue  "#8aadf4"
+        color_fg    "#cad3f5"
+
+        key_format  "#[fg=$black,bg=$blue,bold] {key} "
+        desc_format "#[fg=$fg,bg=$bg] {desc} "
+    }
+}
+
+load_plugins {
+    zjhints
+}
