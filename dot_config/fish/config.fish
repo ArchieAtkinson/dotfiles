@@ -25,13 +25,36 @@ function j
 end
 
 # Switch to a zellij session; with -c, create it first if it doesn't exist.
-function d --description 'Switch to a zellij session (-c creates it if missing)'
+# An optional DIR (only with -c) is the session's starting directory.
+function d --description 'Switch to a zellij session (-c creates it, optional DIR sets its start directory)'
     argparse -n d 'c/create' -- $argv; or return
     set -l name $argv[1]
+    set -l dir $argv[2]
+
+    if test (count $argv) -gt 2
+        echo "d: too many arguments (expected NAME [DIR])" >&2
+        return 2
+    end
+
     if test -z "$name"
         command zellij list-sessions
         return
     end
+
+    if test -n "$dir"
+        if not set -q _flag_c
+            echo "d: DIR requires -c" >&2
+            return 2
+        end
+        set -l here $PWD
+        if not builtin cd -- $dir 2>/dev/null
+            echo "d: not a directory or not accessible: $dir" >&2
+            return 1
+        end
+        set dir $PWD
+        builtin cd -- $here
+    end
+
     set -l sessions (command zellij list-sessions -s -n 2>/dev/null)
     set -l exists 0
     contains -- $name $sessions; and set exists 1
@@ -43,9 +66,24 @@ function d --description 'Switch to a zellij session (-c creates it if missing)'
             return 1
         end
         if set -q ZELLIJ
-            command zellij attach --create-background $name options --default-layout default
+            if test -n "$dir"
+                # --default-cwd is ignored by --create-background (zellij#5023),
+                # so create the session from the target directory instead.
+                set -l here $PWD
+                builtin cd -- $dir; or return
+                command zellij attach --create-background $name options --default-layout default --default-cwd "$dir"
+                set -l rc $status
+                builtin cd -- $here
+                test $rc -eq 0; or return $rc
+            else
+                command zellij attach --create-background $name options --default-layout default
+            end
         else
-            command zellij attach --create $name
+            if test -n "$dir"
+                command zellij attach --create $name options --default-cwd "$dir"
+            else
+                command zellij attach --create $name
+            end
             return
         end
     end
@@ -59,6 +97,7 @@ end
 
 complete -c d -f -a '(command zellij list-sessions -s -n 2>/dev/null)'
 complete -c d -s c -l create -d 'Create the session if it does not exist'
+complete -c d -n '__fish_contains_opt -s c create; and test (count (commandline -opc)) -ge 3' -F -d 'Start directory'
 
 function get
     nix shell nixpkgs#$argv
