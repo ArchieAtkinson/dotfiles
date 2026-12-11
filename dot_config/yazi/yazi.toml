@@ -2,3 +2,10 @@
 show_hidden = true
 sort_by = "mtime"
 sort_reverse = true
+ratio = [0, 1, 1]
+linemode = "ls_equivalent"
+
+[opener]
+edit = [
+  { run = "hx %s", desc = "Helix", block = true, for = "unix" },
+]
