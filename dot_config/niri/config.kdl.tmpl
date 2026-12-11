@@ -176,6 +176,15 @@ window-rule {
     default-window-height { proportion 0.3; }
 }
 
+// Yazi launched from the Mod+D launcher / as the default file manager.
+window-rule {
+    match app-id=r#"^com\.archie\.yazi$"#
+
+    open-floating true
+    default-column-width { proportion 0.8; }
+    default-window-height { proportion 0.8; }
+}
+
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
