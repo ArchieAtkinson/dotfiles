@@ -111,6 +111,10 @@ Before writing code, config, or docs, look for something that already does it:
 
 - Use `edit`/`write` for file changes. Do not rewrite files through shell Python
   heredocs, `sed -i`, or redirection.
+- Do not hard-wrap prose with manual newlines in documents (`*.md` and similar
+  formats); keep prose paragraphs on one line and rely on soft wrapping. Preserve
+  newlines where the document structure requires them, such as lists, tables,
+  headings, and code blocks.
 - Because edits match exact text, re-read the target region before retrying a
   failed edit; the file or the anchor has changed.
 - Never call `edit` with identical `oldString` and `newString`. Make the change

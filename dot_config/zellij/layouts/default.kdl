@@ -16,15 +16,6 @@ layout {
             }
         }
 
-        floating_panes {
-            pane name="scratch" {
-                height "80%"
-                width "80%"
-                y "10%"
-                x "10%"
-            }
-        }
-
         children
     }
 
@@ -50,12 +41,15 @@ layout {
         }
         pane
 
-        floating_panes {
-            pane name="scratch" {
-                height "80%"
+    }
+
+    swap_floating_layout {
+        floating_panes max_panes=1 {
+            pane {
                 width "80%"
-                y "10%"
+                height "80%"
                 x "10%"
+                y "10%"
             }
         }
     }

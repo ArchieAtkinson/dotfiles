@@ -1,5 +1,8 @@
 {
   "version": 6,
+  "toast": {
+    "show": false
+  },
   "providers": {
     "off": [
       "anthropic",

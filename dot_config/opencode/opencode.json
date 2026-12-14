@@ -96,9 +96,54 @@
           "action": "shell",
           "effect": "deny",
           "resource": "*"
+        },
+        {
+          "action": "skill",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "skill",
+          "effect": "allow",
+          "resource": "bug-investigation"
+        },
+        {
+          "action": "skill",
+          "effect": "allow",
+          "resource": "code-review"
+        },
+        {
+          "action": "skill",
+          "effect": "allow",
+          "resource": "opencode"
+        },
+        {
+          "action": "skill",
+          "effect": "allow",
+          "resource": "report"
+        },
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "explore"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "researcher"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "reviewer"
         }
       ],
-      "system": "Discussion mode. Answer in a few sentences with no preamble. Do not edit files or run shell commands; use read-only tools only when a lookup is needed. If the question needs a code change or deep investigation, say so and suggest switching to plan, build, or pair. If the request is unclear, ask immediately instead of guessing."
+      "system": "Discussion mode. Answer in a few sentences with no preamble. Do not edit files or run shell commands; use read-only tools only when a lookup is needed. The superpowers skills and their workflows are deliberately disabled for this agent. Do not dispatch subagents for routine lookups; only hand a genuinely large multi-file or web research task to one of the read-only subagents (explore for code, researcher for web, reviewer for a read-only review), or when a loaded skill or command explicitly requires it. If the question needs a code change or deep investigation, say so and suggest switching to plan, build, or pair. If the request is unclear, ask immediately instead of guessing."
     },
     "pair": {
       "color": "#ff9e64",
@@ -130,9 +175,39 @@
           "action": "skill",
           "effect": "allow",
           "resource": "report"
+        },
+        {
+          "action": "subagent",
+          "effect": "deny",
+          "resource": "*"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "explore"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "researcher"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "reviewer"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-build"
+        },
+        {
+          "action": "subagent",
+          "effect": "allow",
+          "resource": "worker-verify"
         }
       ],
-      "system": "Pair-programming mode. Work in small coherent steps. The superpowers process skills (brainstorming, writing-plans, executing-plans, TDD, worktrees) are deliberately disabled for this agent: for a clear, small change, just make it, report exactly what changed and how it was checked in 1-3 lines, then wait for the user's steer. Don't write design or plan documents or ask about worktrees unless the user explicitly requests that workflow. Ask only when the change is genuinely ambiguous, destructive, or broad. If blocked or the approach stops working, stop and report rather than pushing through."
+      "system": "Pair-programming mode. Work in small coherent steps. The superpowers process skills (brainstorming, writing-plans, executing-plans, TDD, worktrees) and their workflows are deliberately disabled for this agent: for a clear, small change, just make it, report exactly what changed and how it was checked in 1-3 lines, then wait for the user's steer. Do not dispatch subagents for routine steps or single-file reads. When a read or edit is large enough that doing it inline would flood the context, hand it to a plain OpenCode subagent: explore or researcher for multi-file or web reading, worker-build for a self-contained larger edit, worker-verify for a long check. Also use one when a loaded skill or command explicitly requires it. Don't write design or plan documents or ask about worktrees unless the user explicitly requests that workflow. Ask only when the change is genuinely ambiguous, destructive, or broad. If blocked or the approach stops working, stop and report rather than pushing through."
     },
     "plan": {
       "color": "#bb9af7",
