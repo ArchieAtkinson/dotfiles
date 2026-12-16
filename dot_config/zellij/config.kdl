@@ -1,4 +1,6 @@
-theme "catppuccin-macchiato"
+theme_dark "orng-dark"
+theme_light "orng-light"
+explicit_theme_hue "light"
 
 session_serialization true
 serialize_pane_viewport true
@@ -44,10 +46,10 @@ plugins {
         overflow_str "…"
         hide_in_base_mode false
 
-        color_bg    "#363a4f"
-        color_black "#181926"
-        color_fg    "#cad3f5"
-        color_pink  "#c6a0f6"
+        color_bg    "#0f0f0f"
+        color_black "#0a0a0a"
+        color_fg    "#eeeeee"
+        color_pink  "#ec5b2b"
 
         key_format  "#[fg=$black,bg=$pink,bold] {key} "
         desc_format "#[fg=$fg,bg=$bg] {desc} "

@@ -1,0 +1,122 @@
+# Syntax highlighting
+"attribute" = "accent"
+"type" = "blue"
+"type.builtin" = "cyan"
+"type.enum.variant" = "cyan"
+"constructor" = "yellow"
+"constant" = "yellow"
+"constant.character" = "cyan"
+"constant.character.escape" = "accent_bright"
+"string" = "cyan"
+"string.regexp" = "yellow"
+"string.special" = "blue"
+"string.special.symbol" = "accent"
+"comment" = { fg = "muted", modifiers = ["italic"] }
+"variable" = "text"
+"variable.parameter" = { fg = "accent", modifiers = ["italic"] }
+"variable.builtin" = "accent"
+"variable.other.member" = "blue"
+"label" = "yellow"
+"punctuation" = "muted"
+"punctuation.special" = "accent"
+"keyword" = "accent"
+"keyword.control.conditional" = { fg = "accent", modifiers = ["italic"] }
+"operator" = "blue"
+"function" = "blue"
+"function.macro" = "accent_bright"
+"tag" = "red"
+"namespace" = { fg = "yellow", modifiers = ["italic"] }
+"special" = "blue"
+
+"markup.heading.1" = "accent"
+"markup.heading.2" = "accent_bright"
+"markup.heading.3" = "yellow"
+"markup.heading.4" = "cyan"
+"markup.heading.5" = "blue"
+"markup.heading.6" = "text"
+"markup.list" = "cyan"
+"markup.list.unchecked" = "muted"
+"markup.list.checked" = "accent"
+"markup.bold" = { fg = "accent", modifiers = ["bold"] }
+"markup.italic" = { fg = "accent", modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "blue", modifiers = ["italic", "underlined"] }
+"markup.link.text" = "text"
+"markup.link.label" = "cyan"
+"markup.raw" = "cyan"
+"markup.quote" = "muted"
+
+"diff.plus" = "cyan"
+"diff.minus" = "red"
+"diff.delta" = "blue"
+
+# User interface
+"ui.background" = { fg = "text", bg = "bg" }
+"ui.linenr" = { fg = "line" }
+"ui.linenr.selected" = { fg = "text" }
+"ui.statusline" = { fg = "text", bg = "surface" }
+"ui.statusline.inactive" = { fg = "muted", bg = "surface" }
+"ui.statusline.normal" = { fg = "on_accent", bg = "accent_bg", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "bg", bg = "cyan", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "bg", bg = "blue", modifiers = ["bold"] }
+"ui.popup" = { fg = "text", bg = "surface_hi" }
+"ui.window" = { fg = "line" }
+"ui.help" = { fg = "text", bg = "surface" }
+"ui.bufferline" = { fg = "muted", bg = "surface" }
+"ui.bufferline.active" = { fg = "accent", bg = "bg", underline = { color = "accent", style = "line" } }
+"ui.bufferline.background" = { bg = "bg" }
+"ui.text" = "text"
+"ui.text.focus" = { fg = "text", bg = "surface_hi", modifiers = ["bold"] }
+"ui.text.inactive" = { fg = "muted" }
+"ui.text.directory" = { fg = "accent" }
+"ui.virtual" = "line"
+"ui.virtual.ruler" = { bg = "surface" }
+"ui.virtual.indent-guide" = "line"
+"ui.virtual.inlay-hint" = { fg = "muted", bg = "surface" }
+"ui.virtual.jump-label" = { fg = "accent_bright", modifiers = ["bold"] }
+"ui.selection" = { bg = "selection" }
+"ui.cursor" = { fg = "on_accent", bg = "accent_bg" }
+"ui.cursor.primary" = { fg = "on_accent", bg = "accent_bg" }
+"ui.cursor.match" = { fg = "yellow", modifiers = ["bold"] }
+"ui.cursor.primary.normal" = { fg = "on_accent", bg = "accent_bg" }
+"ui.cursor.primary.insert" = { fg = "bg", bg = "cyan" }
+"ui.cursor.primary.select" = { fg = "bg", bg = "blue" }
+"ui.cursor.normal" = { fg = "bg", bg = "muted" }
+"ui.cursor.insert" = { fg = "bg", bg = "cyan" }
+"ui.cursor.select" = { fg = "bg", bg = "blue" }
+"ui.cursorline.primary" = { bg = "surface" }
+"ui.highlight" = { bg = "selection", modifiers = ["bold"] }
+"ui.menu" = { fg = "text", bg = "surface_hi" }
+"ui.menu.selected" = { fg = "on_accent", bg = "accent_bg", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "muted", bg = "line" }
+
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "yellow", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "cyan", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+error = "red"
+warning = "yellow"
+info = "blue"
+hint = "cyan"
+
+rainbow = ["accent", "yellow", "blue", "cyan", "accent_bright", "text"]
+
+[palette]
+bg = "#fafafa"
+surface = "#f5f5f5"
+surface_hi = "#e0e0e0"
+selection = "#e0e0e0"
+line = "#c8c8c8"
+text = "#1a1a1a"
+muted = "#6a6a6a"
+accent = "#c94d24"
+accent_bg = "#ec5b2b"
+on_accent = "#1a1a1a"
+accent_bright = "#ec5b2b"
+yellow = "#b0851f"
+blue = "#0062d1"
+cyan = "#318795"
+red = "#d1383d"

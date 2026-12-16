@@ -1,0 +1,132 @@
+# Flatwhite structure with GitHub Light hues as pale syntax backgrounds.
+# Code foreground is uniform; syntax families differ only by background tint.
+
+# Syntax highlighting
+"attribute" = { fg = "ink", bg = "blue_tint" }
+"type" = { fg = "ink", bg = "amber_tint" }
+"type.builtin" = { fg = "ink", bg = "amber_tint" }
+"type.enum.variant" = { fg = "ink", bg = "amber_tint" }
+"constructor" = { fg = "ink", bg = "purple_tint" }
+"constant" = { fg = "ink", bg = "blue_tint" }
+"constant.character" = { fg = "ink", bg = "navy_tint" }
+"constant.character.escape" = { fg = "ink", bg = "navy_tint" }
+"string" = { fg = "ink", bg = "navy_tint" }
+"string.regexp" = { fg = "ink", bg = "green_tint" }
+"string.special" = { fg = "ink", bg = "navy_tint" }
+"string.special.symbol" = { fg = "ink", bg = "navy_tint" }
+"comment" = { fg = "ink", bg = "comment_tint", modifiers = ["italic"] }
+"variable" = { fg = "ink", bg = "orange_tint" }
+"variable.parameter" = { fg = "ink", bg = "orange_tint" }
+"variable.builtin" = { fg = "ink", bg = "orange_tint" }
+"variable.other.member" = { fg = "ink", bg = "orange_tint" }
+"label" = { fg = "ink", bg = "amber_tint" }
+"punctuation" = { fg = "ink", bg = "punct_tint" }
+"punctuation.special" = { fg = "ink", bg = "red_tint" }
+"keyword" = { fg = "ink", bg = "red_tint" }
+"keyword.control.conditional" = { fg = "ink", bg = "red_tint" }
+"operator" = { fg = "ink", bg = "red_tint" }
+"function" = { fg = "ink", bg = "purple_tint" }
+"function.macro" = { fg = "ink", bg = "purple_tint" }
+"tag" = { fg = "ink", bg = "green_tint" }
+"namespace" = { fg = "ink", bg = "green_tint" }
+"special" = { fg = "ink", bg = "blue_tint" }
+
+"markup.heading.1" = { fg = "ink", bg = "red_tint" }
+"markup.heading.2" = { fg = "ink", bg = "orange_tint" }
+"markup.heading.3" = { fg = "ink", bg = "amber_tint" }
+"markup.heading.4" = { fg = "ink", bg = "green_tint" }
+"markup.heading.5" = { fg = "ink", bg = "blue_tint" }
+"markup.heading.6" = { fg = "ink", bg = "purple_tint" }
+"markup.list" = { fg = "ink", bg = "green_tint" }
+"markup.list.unchecked" = { fg = "ink", bg = "comment_tint" }
+"markup.list.checked" = { fg = "ink", bg = "green_tint" }
+"markup.bold" = { fg = "ink", bg = "amber_tint", modifiers = ["bold"] }
+"markup.italic" = { fg = "ink", bg = "orange_tint", modifiers = ["italic"] }
+"markup.strikethrough" = { fg = "ink", bg = "comment_tint", modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "ink", bg = "blue_tint", modifiers = ["underlined"] }
+"markup.link.text" = { fg = "ink", bg = "navy_tint" }
+"markup.link.label" = { fg = "ink", bg = "blue_tint" }
+"markup.raw" = { fg = "ink", bg = "navy_tint" }
+"markup.quote" = { fg = "ink", bg = "green_tint" }
+
+"diff.plus" = { fg = "ink", bg = "green_tint" }
+"diff.minus" = { fg = "ink", bg = "red_tint" }
+"diff.delta" = { fg = "ink", bg = "amber_tint" }
+
+# User interface
+"ui.background" = { fg = "ink", bg = "bg" }
+"ui.linenr" = { fg = "muted", bg = "panel" }
+"ui.linenr.selected" = { fg = "ink", bg = "panel" }
+"ui.statusline" = { fg = "ink", bg = "panel" }
+"ui.statusline.inactive" = { fg = "muted", bg = "panel" }
+"ui.statusline.normal" = { fg = "white", bg = "blue", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "white", bg = "green", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "white", bg = "purple", modifiers = ["bold"] }
+"ui.popup" = { fg = "ink", bg = "panel" }
+"ui.window" = { fg = "border" }
+"ui.help" = { fg = "ink", bg = "panel" }
+"ui.bufferline" = { fg = "muted", bg = "panel" }
+"ui.bufferline.active" = { fg = "ink", bg = "white", underline = { color = "blue", style = "line" } }
+"ui.bufferline.background" = { bg = "panel" }
+"ui.text" = { fg = "ink" }
+"ui.text.focus" = { fg = "ink", bg = "blue_tint", modifiers = ["bold"] }
+"ui.text.inactive" = { fg = "muted" }
+"ui.text.directory" = { fg = "blue" }
+"ui.virtual" = { fg = "border" }
+"ui.virtual.ruler" = { bg = "panel" }
+"ui.virtual.indent-guide" = { fg = "border" }
+"ui.virtual.inlay-hint" = { fg = "muted", bg = "panel" }
+"ui.virtual.jump-label" = { fg = "white", bg = "orange", modifiers = ["bold"] }
+"ui.selection" = { bg = "selection" }
+"ui.cursor" = { fg = "white", bg = "blue" }
+"ui.cursor.primary" = { fg = "white", bg = "blue" }
+"ui.cursor.match" = { fg = "ink", bg = "amber_tint", modifiers = ["bold"] }
+"ui.cursor.primary.normal" = { fg = "white", bg = "blue" }
+"ui.cursor.primary.insert" = { fg = "white", bg = "green" }
+"ui.cursor.primary.select" = { fg = "white", bg = "purple" }
+"ui.cursor.normal" = { fg = "white", bg = "blue" }
+"ui.cursor.insert" = { fg = "white", bg = "green" }
+"ui.cursor.select" = { fg = "white", bg = "purple" }
+"ui.cursorline.primary" = { bg = "panel" }
+"ui.highlight" = { bg = "selection", modifiers = ["bold"] }
+"ui.menu" = { fg = "ink", bg = "panel" }
+"ui.menu.selected" = { fg = "ink", bg = "selection", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "muted", bg = "border" }
+
+"diagnostic.error" = { underline = { color = "red", style = "curl" } }
+"diagnostic.warning" = { underline = { color = "amber", style = "curl" } }
+"diagnostic.info" = { underline = { color = "blue", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "green", style = "curl" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+
+error = "red"
+warning = "amber"
+info = "blue"
+hint = "green"
+
+rainbow = ["ink", "ink", "ink", "ink", "ink", "ink"]
+
+[palette]
+ink = "#1f2328"
+bg = "#fafafa"
+white = "#ffffff"
+panel = "#f6f8fa"
+selection = "#b6e3ff"
+border = "#d0d7de"
+muted = "#6e7781"
+blue = "#0969da"
+green = "#1a7f37"
+purple = "#8250df"
+red = "#cf222e"
+amber = "#9a6700"
+orange = "#bc4c00"
+comment_tint = "#f2f5f8"
+punct_tint = "#f7f9fb"
+red_tint = "#fce2ec"
+navy_tint = "#e2e8f4"
+blue_tint = "#dceffc"
+purple_tint = "#f2e5ff"
+amber_tint = "#fff3c4"
+orange_tint = "#ffe8d5"
+green_tint = "#d9f2e1"

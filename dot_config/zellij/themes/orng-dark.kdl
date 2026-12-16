@@ -1,0 +1,146 @@
+themes {
+    orng-dark {
+        text_unselected {
+            base "#eeeeee"
+            background "#0f0f0f"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        text_selected {
+            base "#ffffff"
+            background "#2a2a2a"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        ribbon_selected {
+            base "#0a0a0a"
+            background "#ec5b2b"
+            emphasis_0 "#0a0a0a"
+            emphasis_1 "#1f1f1f"
+            emphasis_2 "#2a2a2a"
+            emphasis_3 "#333333"
+        }
+        ribbon_unselected {
+            base "#a0a0a0"
+            background "#141414"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#e5c07b"
+            emphasis_3 "#56b6c2"
+        }
+        ribbon_hover {
+            base "#eeeeee"
+            background "#1f1f1f"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#e5c07b"
+            emphasis_3 "#56b6c2"
+        }
+        table_title {
+            base "#ec5b2b"
+            background "#0f0f0f"
+            emphasis_0 "#6ba1e6"
+            emphasis_1 "#56b6c2"
+            emphasis_2 "#e5c07b"
+            emphasis_3 "#e06c75"
+        }
+        table_cell_selected {
+            base "#ffffff"
+            background "#2a2a2a"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        table_cell_unselected {
+            base "#eeeeee"
+            background "#0f0f0f"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        list_selected {
+            base "#ffffff"
+            background "#2a2a2a"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        list_unselected {
+            base "#eeeeee"
+            background "#0f0f0f"
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#e5c07b"
+        }
+        frame_selected {
+            base "#ec5b2b"
+            background 0
+            emphasis_0 "#6ba1e6"
+            emphasis_1 "#56b6c2"
+            emphasis_2 "#e5c07b"
+            emphasis_3 "#e06c75"
+        }
+        frame_highlight {
+            base "#ee7948"
+            background 0
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#6ba1e6"
+            emphasis_2 "#e5c07b"
+            emphasis_3 "#56b6c2"
+        }
+        exit_code_success {
+            base "#6ba1e6"
+            background 0
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#e5c07b"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#eeeeee"
+        }
+        exit_code_error {
+            base "#e06c75"
+            background 0
+            emphasis_0 "#ec5b2b"
+            emphasis_1 "#e5c07b"
+            emphasis_2 "#56b6c2"
+            emphasis_3 "#eeeeee"
+        }
+        multiplayer_user_colors {
+            player_1 "#ec5b2b"
+            player_2 "#6ba1e6"
+            player_3 "#e5c07b"
+            player_4 "#56b6c2"
+            player_5 "#e06c75"
+            player_6 "#ee7948"
+            player_7 "#ff7a4d"
+            player_8 "#85b8f0"
+            player_9 "#6ed5de"
+            player_10 "#ffd885"
+        }
+        terminal_colors {
+            black "#0a0a0a"
+            red "#e06c75"
+            green "#6ba1e6"
+            yellow "#e5c07b"
+            blue "#56b6c2"
+            magenta "#ec5b2b"
+            cyan "#56b6c2"
+            white "#eeeeee"
+            bright_black "#676767"
+            bright_red "#e26a75"
+            bright_green "#85b8f0"
+            bright_yellow "#ffd885"
+            bright_blue "#6ed5de"
+            bright_magenta "#ff7a4d"
+            bright_cyan "#6ed5de"
+            bright_white "#ffffff"
+        }
+    }
+}

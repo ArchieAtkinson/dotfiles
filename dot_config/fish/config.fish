@@ -111,6 +111,104 @@ function reload
     source ~/.config/fish/config.fish
 end
 
+function __orng_state_dir
+    set -l base /tmp
+    if set -q XDG_RUNTIME_DIR; and test -n "$XDG_RUNTIME_DIR"
+        set base $XDG_RUNTIME_DIR
+    end
+    set -l uid (command id -u)
+    set -l dir $base/orng-theme-$uid
+    command mkdir -p -- $dir
+    echo $dir
+end
+
+function __orng_session_key
+    if set -q ZELLIJ_SESSION_NAME; and test -n "$ZELLIJ_SESSION_NAME"
+        string replace -r '[^A-Za-z0-9_.-]' '_' -- "$ZELLIJ_SESSION_NAME"
+    else
+        echo default
+    end
+end
+
+function __orng_theme_mode
+    set -l file (__orng_state_dir)/(__orng_session_key)
+    if test -r $file
+        set -l mode (string trim < $file)
+        if contains -- $mode light dark
+            echo $mode
+            return
+        end
+    end
+    echo light
+end
+
+function __orng_write_helix_config --argument-names mode key
+    set -l source $HOME/.config/helix/config.toml
+    set -l target (__orng_state_dir)/helix-$key.toml
+    test -r $source; or return 0
+
+    set -l helix_theme flatwhite-github
+    if test $mode = dark
+        set helix_theme orng-dark
+    end
+
+    set -l tmp $target.tmp.$fish_pid
+    command sed -E "s/^[[:space:]]*theme[[:space:]]*=.*/theme = \"$helix_theme\"/" $source > $tmp
+    or begin
+        command rm -f -- $tmp
+        return 1
+    end
+    command mv -f -- $tmp $target
+end
+
+function theme --description 'Switch the current Zellij session between the light and dark themes'
+    if not set -q ZELLIJ
+        echo "theme: run this inside a Zellij session" >&2
+        return 1
+    end
+    if test (count $argv) -gt 1
+        echo "usage: theme [light|dark]" >&2
+        return 2
+    end
+
+    set -l mode $argv[1]
+    if test -z "$mode"
+        if test (__orng_theme_mode) = dark
+            set mode light
+        else
+            set mode dark
+        end
+    end
+
+    switch $mode
+        case dark
+            command zellij action set-dark-theme
+        case light
+            command zellij action set-light-theme
+        case '*'
+            echo "theme: expected light or dark" >&2
+            return 2
+    end
+    set -l zstatus $status
+    test $zstatus -eq 0; or return $zstatus
+
+    set -l dir (__orng_state_dir)
+    set -l key (__orng_session_key)
+    printf '%s\n' $mode > $dir/$key; or return 1
+    __orng_write_helix_config $mode $key; or return 1
+    command pkill -USR1 -x hx 2>/dev/null
+    return 0
+end
+
+function hx --description 'Launch Helix with the current session theme'
+    set -l key (__orng_session_key)
+    set -l runtime_config (__orng_state_dir)/helix-$key.toml
+    __orng_write_helix_config (__orng_theme_mode) $key; or return
+    command hx --config $runtime_config $argv
+end
+
+complete -c theme -f -a 'light dark'
+
 # direnv hook (previously emitted by Home Manager: programs.direnv)
 if not functions -q __direnv_export_eval
     direnv hook fish | source

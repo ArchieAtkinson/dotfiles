@@ -2,16 +2,16 @@ layout {
     default_tab_template {
         pane size=1 borderless=true {
             plugin location="zjstatus" {
-                format_left   "#[bg=#c6a0f6,fg=#181926,bold] {session} #[bg=#363a4f]"
+                format_left   "#[bg=#ec5b2b,fg=#0a0a0a,bold] {session} #[bg=#0f0f0f]"
                 format_center "{tabs}"
                 format_right  "{pipe_zjhints}"
-                format_space  "#[bg=#363a4f]"
+                format_space  "#[bg=#0f0f0f]"
 
-                pipe_zjhints_format "#[bg=#363a4f]{output}"
+                pipe_zjhints_format "#[bg=#0f0f0f]{output}"
 
-                tab_normal    "#[bg=#363a4f,fg=#8087a2] {index} "
-                tab_active    "#[bg=#c6a0f6,fg=#181926,bold] {index} "
-                tab_separator "#[bg=#363a4f,fg=#494d64] │ "
+                tab_normal    "#[bg=#0f0f0f,fg=#a0a0a0] {index} "
+                tab_active    "#[bg=#ec5b2b,fg=#0a0a0a,bold] {index} "
+                tab_separator "#[bg=#0f0f0f,fg=#2a2a2a] │ "
                 tab_display_count "10"
             }
         }
@@ -26,16 +26,16 @@ layout {
     new_tab_template hide_floating_panes=true {
         pane size=1 borderless=true {
             plugin location="zjstatus" {
-                format_left   "#[bg=#c6a0f6,fg=#181926,bold] {session} #[bg=#363a4f]"
+                format_left   "#[bg=#ec5b2b,fg=#0a0a0a,bold] {session} #[bg=#0f0f0f]"
                 format_center "{tabs}"
                 format_right  "{pipe_zjhints}"
-                format_space  "#[bg=#363a4f]"
+                format_space  "#[bg=#0f0f0f]"
 
-                pipe_zjhints_format "#[bg=#363a4f]{output}"
+                pipe_zjhints_format "#[bg=#0f0f0f]{output}"
 
-                tab_normal    "#[bg=#363a4f,fg=#8087a2] {index} "
-                tab_active    "#[bg=#c6a0f6,fg=#181926,bold] {index} "
-                tab_separator "#[bg=#363a4f,fg=#494d64] │ "
+                tab_normal    "#[bg=#0f0f0f,fg=#a0a0a0] {index} "
+                tab_active    "#[bg=#ec5b2b,fg=#0a0a0a,bold] {index} "
+                tab_separator "#[bg=#0f0f0f,fg=#2a2a2a] │ "
                 tab_display_count "10"
             }
         }
