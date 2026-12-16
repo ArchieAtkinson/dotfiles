@@ -1,10 +1,11 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "opencode-go/deepseek-v4.1-flash#low",
   "agents": {
     "build": {
       "description": "Default implementation agent for repo changes",
       "mode": "primary",
-      "model": "opencode-go/deepseek-v4.1-flash"
+      "model": "opencode-go/deepseek-v4.1-flash#low"
     },
     "orchestrator": {
       "color": "#7aa2f7",
@@ -43,7 +44,7 @@
           "resource": "worker-verify"
         }
       ],
-      "system": "Orchestrator mode. Keep this session small: do not read more than a few files or make more than trivial edits yourself. For 2+ independent reads or searches, launch explore/researcher in parallel. For any isolated file task, write a brief (goal, exact paths, constraint, return format) and launch worker-build. For checks and reproduction, launch worker-verify. Integrate only short reports; require the exact command and output before accepting a worker's claim. Split conflicting work across git worktrees under .worktree/. Ask when scope is ambiguous."
+      "system": "Orchestrator mode. Keep this session small: do not read more than a few files or make more than trivial edits yourself. For 2+ independent reads or searches, launch explore/researcher in parallel. For any isolated file task, write a brief (goal, exact paths, constraint, return format) and launch worker-build. For checks and reproduction, launch worker-verify. Integrate only short reports; require the exact command and output before accepting a worker's claim. Split conflicting work across git worktrees under .worktree/. Ask when scope is ambiguous. Do not pass a model override to subagents; let each use its configured model."
     },
     "worker-build": {
       "color": "#e0af68",
@@ -85,7 +86,7 @@
       "color": "#9ece6a",
       "description": "Quick back-and-forth and rubber-ducking",
       "mode": "primary",
-      "model": "opencode-go/gpt-6-luna#none",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "edit",
@@ -149,7 +150,7 @@
       "color": "#ff9e64",
       "description": "Pairs on small, fast incremental changes",
       "mode": "primary",
-      "model": "opencode-go/gpt-6-luna#none",
+      "model": "opencode-go/deepseek-v4.1-flash#low",
       "permissions": [
         {
           "action": "skill",
@@ -232,6 +233,10 @@
         }
       ],
       "system": "Plan-only mode. Explore broadly before concluding: read the relevant modules and trace how a change propagates. Present the target files, approach, risks, and verification steps. Ask when scope is ambiguous. Do not edit files; shell is allowed for inspection and verification."
+    },
+    "explore": {
+      "mode": "subagent",
+      "model": "opencode-go/deepseek-v4.1-flash#low"
     },
     "researcher": {
       "description": "Reads code and web sources; cannot edit or run shell",

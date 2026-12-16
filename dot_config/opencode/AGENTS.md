@@ -159,6 +159,7 @@ Available:
 - `worker-verify` — runs checks and reproduces issues; cannot edit.
 
 Rules:
+- Do not pass a `model` override to `subagent`; let each agent use its configured model.
 - Give a worker complete context and a precise prompt; it starts with a fresh
   context and sees only what you send.
 - Workers cannot launch further subagents. Delegation is one level deep.
